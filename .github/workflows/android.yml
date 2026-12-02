@@ -22,16 +22,15 @@ jobs:
 
       - name: Instalar Cython y Buildozer
         run: |
-         python3 -m venv .venv
-         .venv/bin/pip install --upgrade pip setuptools wheel
-         .venv/bin/pip install "Cython==0.29.36" buildozer
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install "Cython==0.29.36" buildozer
 
       - name: Crear APK
         run: |
-         source .venv/bin/activate
-         which cython
-         cython --version
-         buildozer -v android debug
+          export PATH="$HOME/.local/bin:$PATH"
+          python -m cython --version
+          cython --version
+          buildozer -v android debug
 
       - uses: actions/upload-artifact@v4
         with:
