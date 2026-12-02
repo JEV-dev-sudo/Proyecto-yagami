@@ -27,7 +27,11 @@ jobs:
          .venv/bin/pip install "Cython==0.29.36" buildozer
 
       - name: Crear APK
-        run: .venv/bin/buildozer -v android debug
+        run: |
+         source .venv/bin/activate
+         which cython
+         cython --version
+         buildozer -v android debug
 
       - uses: actions/upload-artifact@v4
         with:
